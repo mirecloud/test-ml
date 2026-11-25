@@ -21,6 +21,12 @@ def load_data(path: Path) -> pd.DataFrame:
         path (Path): The path to the CSV file containing the crime data. """
     
     df = pd.read_csv(path, usecols=COLONNES)
+    unknown = set(df["CATEGORIE"]) - set(CATEGORIES.keys())
+
+    if unknown:
+       raise ValueError(f"Catégories inconnues : {unknown}")
+
+
     df = df[df["CATEGORIE"].isin(CATEGORIES.keys())]
     df["CATEGORIE"] = df["CATEGORIE"].map(CATEGORIES)
     df["DATE"] = pd.to_datetime(df["DATE"])
