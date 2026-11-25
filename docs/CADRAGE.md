@@ -6,6 +6,7 @@ Mme Tremblay a l'impression que les actes criminels déclarés ne respectent pas
 Elle souhaite un outil interactif qui montre où les actes se concentrent réellement, et qui indique, pour une adresse donnée, à quelle zone elle appartient et ce qui s'y passe.
 
 Cet outil lui permettra d'identifier les zones présentant une forte concentration de crimes afin de mieux orienter la répartition des patrouilles et d'affecter les ressources disponibles aux secteurs qui en nécessitent davantage.
+
 ## 2. Questions pour la prochaine réunion
 
 1. Pour une adresse, voulez-vous savoir dans quelle zone elle se trouve,
@@ -24,17 +25,24 @@ Cet outil lui permettra d'identifier les zones présentant une forte concentrati
 
 4. Sur quelle période la carte doit-elle porter : toutes les années
    depuis 2015, ou seulement les plus récentes ?
-   → ???
+   → Toutes les années : on entraîne sur les actes de 2015 à 2026, les zones
+     montrent les secteurs chauds historiques. Récentes : on entraîne sur
+     les 12 derniers mois, les zones montrent les secteurs chauds actuels.
 
 5. Comment utiliserez-vous ces informations pour affecter vos ressources ?
-   → ???
+   → Si elle a 6 équipes de patrouille, on choisit K = 6,
+     pour que chaque équipe ait une zone à couvrir.
+
+6. Pouvez-vous nous fournir les effectifs de patrouille par PDQ ?
+   → Oui : la fiche de chaque zone affiche le ratio actes / agents.
+     Non : elle affiche seulement le nombre et la nature des actes.
 
 
 ## 3. Ce que la démonstration présentera
 
 1. **Une carte interactive des zones** : la ville sera découpée en six zones géographiques déterminées à partir de la localisation des actes criminels déclarés, indépendamment des frontières des PDQ. Chaque zone sera colorée selon sa concentration d'actes criminels.
 
-2. **Une fiche descriptive de chaque zone** : elle présentera le nombre d'actes criminels déclarés, leur répartition par catégorie et selon les moments de la journée.
+2. **Une fiche descriptive de chaque zone** : elle présentera le nombre d'actes criminels déclarés, leur répartition par catégorie et selon les moments de la journée, les PDQ qui couvrent la zone (avec leur part des actes), et le ratio actes / agents si les effectifs sont fournis.
 
 3. **Une recherche par adresse** : l'utilisateur pourra saisir une adresse afin d'identifier la zone à laquelle elle appartient et consulter sa fiche descriptive.
 
