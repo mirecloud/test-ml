@@ -1,0 +1,47 @@
+# Cadrage — Zones chaudes de la criminalité
+
+## 1. Le besoin
+Mme Tremblay a l'impression que les actes criminels déclarés ne respectent pas les frontières des postes de quartier (PDQ) : un secteur très actif pourrait être partagé entre deux PDQ et passer inaperçu dans les statistiques de chacun.
+
+Elle souhaite un outil interactif qui montre où les actes se concentrent réellement, et qui indique, pour une adresse donnée, à quelle zone elle appartient et ce qui s'y passe.
+
+Cet outil lui permettra d'identifier les zones présentant une forte concentration de crimes afin de mieux orienter la répartition des patrouilles et d'affecter les ressources disponibles aux secteurs qui en nécessitent davantage.
+## 2. Questions pour la prochaine réunion
+
+1. Pour une adresse, voulez-vous savoir dans quelle zone elle se trouve,
+   ou ce qui s'est passé dans un rayon autour d'elle ?
+   → Zone : on découpe la ville en zones à partir des actes (K-means).
+     Rayon : simple comptage autour du point, sans modèle.
+
+2. Quand vous regardez une zone, avez-vous besoin du nombre d'actes,
+   de leur nature, ou des deux ?
+   → Nombre : l'outil affiche un total. Nature : il affiche la répartition
+     par catégorie.
+
+3. Racontez-moi la dernière fois que vous avez réparti les patrouilles :
+   quelles informations aviez-vous, et laquelle vous a manqué ?
+   → Sa réponse indique ce que l'outil doit montrer en premier.
+
+4. Sur quelle période la carte doit-elle porter : toutes les années
+   depuis 2015, ou seulement les plus récentes ?
+   → ???
+
+5. Comment utiliserez-vous ces informations pour affecter vos ressources ?
+   → ???
+
+
+## 3. Ce que la démonstration présentera
+
+1. **Une carte interactive des zones** : la ville sera découpée en six zones géographiques déterminées à partir de la localisation des actes criminels déclarés, indépendamment des frontières des PDQ. Chaque zone sera colorée selon sa concentration d'actes criminels.
+
+2. **Une fiche descriptive de chaque zone** : elle présentera le nombre d'actes criminels déclarés, leur répartition par catégorie et selon les moments de la journée.
+
+3. **Une recherche par adresse** : l'utilisateur pourra saisir une adresse afin d'identifier la zone à laquelle elle appartient et consulter sa fiche descriptive.
+
+Ces trois fonctionnalités permettront à Mme Tremblay de disposer d'un outil d'aide à la décision pour mieux répartir les patrouilles en fonction de la concentration des actes criminels déclarés.
+
+## 4. Hors périmètre de la démonstration
+
+- La visualisation des actes criminels déclarés dans un rayon personnalisable autour d'une adresse. Cette fonctionnalité pourra être ajoutée si la réponse à la question 1 confirme ce besoin.
+- La prévision des actes criminels futurs.
+- L'affectation automatique des patrouilles.

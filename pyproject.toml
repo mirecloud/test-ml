@@ -1,8 +1,9 @@
 [project]
-name = "crimeanom"
-version = "0.1.0"
-description = "Add your description here"
+name = "crimezones"
+version = "0.2.0"
+description = "Zones chaudes de la criminalité à Montréal (K-means sur les actes géolocalisés)"
 readme = "README.md"
+
 authors = [
     { name = "Mirecloud", email = "info@mirecloud.com" }
 ]
@@ -16,7 +17,7 @@ dependencies = [
 ]
 
 [project.scripts]
-crimeanom = "crimeanom:main"
+crimezones = "crimezones:main"
 
 [build-system]
 requires = ["uv_build>=0.13.3,<0.14.0"]
