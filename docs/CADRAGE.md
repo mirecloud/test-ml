@@ -61,3 +61,12 @@ Ces trois fonctionnalités permettront à Mme Tremblay de disposer d'un outil d'
 |---|---|---|
 | Stabilité des zones | ARI entre deux entraînements sur les mêmes données, avec des initialisations différentes | ≥ 0,9 |
 | Utilité opérationnelle | Pendant la démonstration, Mme Tremblay identifie la zone la plus sous-dotée à partir des effectifs fournis | Sans aide, en moins de 2 minutes |
+
+
+## 6. Risques et limites
+
+| Risque | Description | Mesure |
+|---|---|---|
+| Biais de surveillance | Les zones plus patrouillées enregistrent plus d'actes constatés ; la carte suivante les montre encore plus chaudes, ce qui attire encore plus de patrouilles (boucle). | Validation humaine avant toute réaffectation ; suivre à part les catégories déclarées par les victimes (vols de véhicule, introductions), moins sensibles aux patrouilles. |
+| Mauvaise interprétation | Une forte concentration d'actes ne signifie pas forcément un besoin proportionnel en agents : la nature des actes compte. | La fiche affiche la nature des actes, pas seulement leur nombre ; le ratio cible reste une décision de Mme Tremblay. |
+| Actes sans localisation | Environ 1 acte sur 6 n'a pas de coordonnées (anonymisation) : les zones décrivent seulement les actes localisés. | Afficher cette limite sur la carte et dans la fiche. |
