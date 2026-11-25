@@ -45,3 +45,10 @@ Ces trois fonctionnalités permettront à Mme Tremblay de disposer d'un outil d'
 - La visualisation des actes criminels déclarés dans un rayon personnalisable autour d'une adresse. Cette fonctionnalité pourra être ajoutée si la réponse à la question 1 confirme ce besoin.
 - La prévision des actes criminels futurs.
 - L'affectation automatique des patrouilles.
+
+
+## 5.
+
+Critère	Mesure	Seuil de réussite
+Stabilité des zones	Indice ARI entre deux entraînements utilisant les mêmes données, mais des initialisations différentes	≥ 0,9
+Utilité opérationnelle	Pendant la démonstration, Mme Tremblay doit identifier la zone la plus sous-dotée à partir des effectifs fournis.	Sans assistance, en moins de 2 minutes
