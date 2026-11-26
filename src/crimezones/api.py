@@ -14,12 +14,7 @@ class Position(BaseModel):
 
 app = fastapi.FastAPI()
 MODEL_PATH = os.environ.get("CRIMEZONES_MODEL", "artifacts/model.joblib")
-
-
-@app.get("/")
-def read_root():
-
-    return {"Hello": "World"}
+kmeans = model.load_model(MODEL_PATH)
 
 
 @app.get("/health")
@@ -34,6 +29,5 @@ def predict_zone(position: Position):
         {"x_km": [position.x / 1000], "y_km": [position.y / 1000]}
     )
 
-    kmeans = model.load_model(MODEL_PATH)
     zone = kmeans.predict(valeur_entree)[0]
     return {"zone": int(zone)}
