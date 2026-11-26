@@ -55,3 +55,18 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     df = df.assign(x_km=df["X"] / 1000, y_km=df["Y"] / 1000)
 
     return df
+
+
+def split_data(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Split the data into training and testing sets based on the date.
+
+    Args:
+        df: DataFrame containing the acts of crime.
+
+    Returns:
+        tuple[pd.DataFrame, pd.DataFrame]: The training and testing DataFrames.
+    """
+    train_df = df[df["DATE"] < DEBUT_TEST]
+    test_df = df[df["DATE"] >= DEBUT_TEST]
+
+    return train_df, test_df
