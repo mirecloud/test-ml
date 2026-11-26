@@ -31,3 +31,27 @@ def load_data(path: Path) -> pd.DataFrame:
     df["DATE"] = pd.to_datetime(df["DATE"])
     df["QUART"] = pd.Categorical(df["QUART"], categories=QUARTS, ordered=True)
     return df
+
+
+def clean_data(df: pd.DataFrame) -> pd.DataFrame:
+    """Nettoie les coordonnées géographiques des actes criminels.
+
+    Supprime les coordonnées manquantes ou non positives
+    pour éviter de fausser les regroupements géographiques.
+
+    Convertit les coordonnées en kilomètres pour faciliter
+    l'interprétation des distances calculées par K-means.
+
+    Args:
+        df: DataFrame contenant les actes criminels.
+
+    Returns:
+        DataFrame nettoyé avec les coordonnées en kilomètres.
+    """
+
+    df = df.dropna(subset=["X", "Y"])
+    df = df[(df["X"] > 0) & (df["Y"] > 0)]
+
+    df = df.assign(x_km=df["X"] / 1000, y_km=df["Y"] / 1000)
+
+    return df
