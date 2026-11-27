@@ -1,0 +1,15 @@
+# Données brutes : jamais dans l'image (32 Mo, et le modèle suffit)
+data/
+# Environnement local : reconstruit dans l'image par uv sync
+.venv/
+# Inutile en production
+.git/
+tests/
+docs/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+.gitlab-ci.yml
+Dockerfile
+.dockerignore
