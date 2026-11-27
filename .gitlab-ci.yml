@@ -6,7 +6,10 @@ stages:
 
 variables:
   UV_LINK_MODE: copy
-  IMAGE_NAME: $CI_REGISTRY_IMAGE
+  # Docker Hub : le GitLab du homelab n'a pas de registre de conteneurs.
+  # Ces valeurs sont publiques ; seul DOCKERHUB_TOKEN (variable CI masquée) est un secret.
+  DOCKERHUB_REGISTRY: https://index.docker.io/v1/
+  IMAGE_NAME: docker.io/mirecloud/crimezones
 
 # --- 1. LINT ---
 ruff:
@@ -124,24 +127,22 @@ build_image:
     - mkdir -p /tmp/release-source
     - tar -xf release-source.tar -C /tmp/release-source
 
-    # Authentification au Container Registry
+    # Échouer tôt avec un message clair si les variables CI manquent
+    - test -n "$DOCKERHUB_USER" || { echo "Variable CI DOCKERHUB_USER manquante"; exit 1; }
+    - test -n "$DOCKERHUB_TOKEN" || { echo "Variable CI DOCKERHUB_TOKEN manquante"; exit 1; }
+    - echo "Destination = [${IMAGE_NAME}:${TAG}]"
+
+    # Authentification à Docker Hub (la clé doit être https://index.docker.io/v1/)
     - mkdir -p /kaniko/.docker
-
     - |
-      AUTH=$(printf "%s:%s" \
-        "$CI_REGISTRY_USER" \
-        "$CI_REGISTRY_PASSWORD" \
-        | base64 | tr -d '\n')
-
-      printf '{"auths":{"%s":{"auth":"%s"}}}' \
-        "$CI_REGISTRY" "$AUTH" \
+      AUTH=$(printf "%s:%s" "$DOCKERHUB_USER" "$DOCKERHUB_TOKEN" | base64 | tr -d '\n')
+      printf '{"auths":{"%s":{"auth":"%s"}}}' "$DOCKERHUB_REGISTRY" "$AUTH" \
         > /kaniko/.docker/config.json
 
-    # Build et push
+    # Build et push : version + SHA, pas de "latest" (on doit savoir ce qui tourne)
     - |
       /kaniko/executor \
         --context "/tmp/release-source" \
         --dockerfile "/tmp/release-source/Dockerfile" \
         --destination "${IMAGE_NAME}:${TAG}" \
-        --destination "${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}" \
-        --destination "${IMAGE_NAME}:latest"
+        --destination "${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
