@@ -1,0 +1,9 @@
+# données et modèles : produits, pas versionnés
+data/
+artifacts/
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
