@@ -1,6 +1,7 @@
 stages:
   - lint
   - test
+  - create_model
   - release
   - build
 
@@ -38,6 +39,18 @@ pytest:
     when: always
     reports:
       junit: rapport-tests.xml
+
+# --- 3. CREATE MODEL ---
+create_model:
+  stage: create_model
+  image: python:3.12-slim
+
+  before_script:
+    - pip install --no-cache-dir -r requirements.txt
+
+  script:
+    - mkdir artifacts
+    - python  train.py
 
 # --- 3. VERSIONNAGE AUTOMATIQUE ---
 semantic_release:
