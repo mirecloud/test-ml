@@ -52,19 +52,39 @@ semantic_release:
 
   before_script:
     - apt-get update
-    - apt-get install -y --no-install-recommends git
-    - pip install python-semantic-release==10.7.0
+    - apt-get install -y --no-install-recommends git ca-certificates
+
+    # Installation de la CA Mirecloud
+    - test -s "$CI_SERVER_TLS_CA_FILE"
+    - cp "$CI_SERVER_TLS_CA_FILE" /usr/local/share/ca-certificates/mirecloud-ca.crt
+    - update-ca-certificates
+
+    # Configuration TLS
+    - export GIT_SSL_CAINFO=/etc/ssl/certs/ca-certificates.crt
+    - export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+    - export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+
+    # Installation de Semantic Release
+    - pip install --no-cache-dir python-semantic-release==10.7.0
+
+    # Correction du detached HEAD
     - git checkout -B "$CI_COMMIT_BRANCH" "$CI_COMMIT_SHA"
     - git fetch --tags
 
   script:
+    - test -n "$GITLAB_TOKEN"
     - semantic-release version
     - semantic-release version --print-last-released > VERSION.txt
     - cat VERSION.txt
 
+    # Transmission du code après versionnement
+    - git archive --format=tar HEAD > release-source.tar
+
   artifacts:
+    expire_in: 1 day
     paths:
       - VERSION.txt
+      - release-source.tar
 
 # --- 4. BUILD & PUSH DOCKER ---
 build_image:
@@ -82,11 +102,17 @@ build_image:
       artifacts: true
 
   script:
+
+    # Installation de la CA dans Kaniko
+    - test -s "$CI_SERVER_TLS_CA_FILE"
+    - cat "$CI_SERVER_TLS_CA_FILE" >> /kaniko/ssl/certs/ca-certificates.crt
+
+    # Récupération de la version
     - VERSION=$(cat VERSION.txt)
 
     - |
       if [ -z "$VERSION" ]; then
-        TAG=$CI_COMMIT_SHORT_SHA
+        TAG="$CI_COMMIT_SHORT_SHA"
       else
         TAG="${VERSION}-${CI_COMMIT_SHORT_SHA}"
       fi
@@ -94,14 +120,28 @@ build_image:
     - |
       echo "Construction de l'image avec le tag : $TAG"
 
+    # Extraction du code versionné
+    - mkdir -p /tmp/release-source
+    - tar -xf release-source.tar -C /tmp/release-source
+
+    # Authentification au Container Registry
     - mkdir -p /kaniko/.docker
 
     - |
-      echo "{\"auths\":{\"${CI_REGISTRY}\":{\"auth\":\"$(printf "%s:%s" "${CI_REGISTRY_USER}" "${CI_REGISTRY_PASSWORD}" | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
+      AUTH=$(printf "%s:%s" \
+        "$CI_REGISTRY_USER" \
+        "$CI_REGISTRY_PASSWORD" \
+        | base64 | tr -d '\n')
 
-    - /kaniko/executor
-      --context "${CI_PROJECT_DIR}"
-      --dockerfile "${CI_PROJECT_DIR}/Dockerfile"
-      --destination "${IMAGE_NAME}:${TAG}"
-      --destination "${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
-      --destination "${IMAGE_NAME}:latest"
+      printf '{"auths":{"%s":{"auth":"%s"}}}' \
+        "$CI_REGISTRY" "$AUTH" \
+        > /kaniko/.docker/config.json
+
+    # Build et push
+    - |
+      /kaniko/executor \
+        --context "/tmp/release-source" \
+        --dockerfile "/tmp/release-source/Dockerfile" \
+        --destination "${IMAGE_NAME}:${TAG}" \
+        --destination "${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}" \
+        --destination "${IMAGE_NAME}:latest"
