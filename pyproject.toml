@@ -29,3 +29,9 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+
+[tool.semantic_release.remote]
+name = "origin"
+type = "gitlab"
+domain = "gitlab.mirecloud.com"
+token = { env = "GITLAB_TOKEN" }
