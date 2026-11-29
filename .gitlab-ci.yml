@@ -40,17 +40,6 @@ pytest:
     reports:
       junit: rapport-tests.xml
 
-# --- 3. CREATE MODEL ---
-create_model:
-  stage: create_model
-  image: python:3.12-slim
-
-  before_script:
-    - pip install --no-cache-dir -r requirements.txt
-
-  script:
-    - mkdir artifacts
-    - python  train.py
 
 # --- 3. VERSIONNAGE AUTOMATIQUE ---
 semantic_release:
@@ -102,6 +91,35 @@ semantic_release:
       - VERSION.txt
       - release-source.tar
 
+## train
+
+# --- 3. CREATE MODEL ---
+create_model:
+  stage: create_model
+  image: ghcr.io/astral-sh/uv:0.13.3-python3.12-trixie-slim 
+
+  before_script:
+    - uv sync --locked
+    - apt-get update && apt-get install -y --no-install-recommends wget
+  variables:
+    DATA_PACKAGE: "ml-test"
+    DATA_VERSION: "1.0.0"
+    DATA_FILE: "crimes-2026-11-24.csv"
+    DATA_URL: "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/${DATA_PACKAGE}/${DATA_VERSION}/${DATA_FILE}"
+
+  script:
+    
+    - mkdir artifacts
+    - mkdir data
+    - wget "${DATA_URL}" -O data/crimes-2026-11-24.csv --ca-certificate="$CI_SERVER_TLS_CA_FILE" --header="JOB-TOKEN:$CI_JOB_TOKEN"
+    - sha256sum -c donnees/crimes-2026-11-24.csv.sha256
+    - uv run python -m  crimezones.train data/crimes-2026-11-24.csv artifacts/model.joblib
+  artifacts:
+    expire_in: 10 day
+    paths:
+      - artifacts/model.joblib
+ 
+
 # --- 4. BUILD & PUSH DOCKER ---
 build_image:
   stage: build
@@ -116,10 +134,13 @@ build_image:
   needs:
     - job: semantic_release
       artifacts: true
+    - job: create_model
+      artifacts: true
 
   script:
 
     # Installation de la CA dans Kaniko
+   
     - test -s "$CI_SERVER_TLS_CA_FILE"
     - cat "$CI_SERVER_TLS_CA_FILE" >> /kaniko/ssl/certs/ca-certificates.crt
 
@@ -139,6 +160,8 @@ build_image:
     # Extraction du code versionné
     - mkdir -p /tmp/release-source
     - tar -xf release-source.tar -C /tmp/release-source
+    - mkdir -p /tmp/release-source/artifacts
+    - cp artifacts/model.joblib /tmp/release-source/artifacts/ 
 
     # Échouer tôt avec un message clair si les variables CI manquent
     - test -n "$DOCKERHUB_USER" || { echo "Variable CI DOCKERHUB_USER manquante"; exit 1; }
