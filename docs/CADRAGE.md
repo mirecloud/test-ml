@@ -62,6 +62,10 @@ Ces trois fonctionnalités permettront à Mme Tremblay de disposer d'un outil d'
 | Stabilité des zones | ARI entre deux entraînements sur les mêmes données, avec des initialisations différentes | ≥ 0,9 |
 | Utilité opérationnelle | Pendant la démonstration, Mme Tremblay identifie la zone la plus sous-dotée à partir des effectifs fournis | Sans aide, en moins de 2 minutes |
 
+Situation actuelle : les agents sont affectés selon l'horaire, sans tenir compte du volume de crimes par secteur ni par quart.
+Décision rendue possible : à chaque quart, répartir les agents disponibles entre 6 zones en proportion des actes prévus (zone × quart).
+Mesure de succès : l'écart du rapport agents/actes entre les zones passe de ~4× à < 1,5× (situation de départ mesurée sur 2024, avec les effectifs fournis par la cliente).
+
 
 ## 6. Risques et limites
 
