@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 
 from crimezones import model
 
-resource = Resource.create({"service.name": "mon-service"})
+resource = Resource.create({"service.name": "crimezones-api"})
 provider = TracerProvider(resource=resource)
 provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
 trace.set_tracer_provider(provider)
