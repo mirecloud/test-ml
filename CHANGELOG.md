@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v1.1.1 (2026-12-19)
+
+### Bug Fixes
+
+- Update service name in OpenTelemetry resource for consistency
+  ([`e49dc05`](https://gitlab.mirecloud.com/root/test-ml/-/commit/e49dc055b0ec5414643b29d6902b3a1b502d4a12))
+
+### Refactoring
+
+- Organize import statements for better clarity
+  ([`e48be7a`](https://gitlab.mirecloud.com/root/test-ml/-/commit/e48be7aac269d298d0a9084ea4fdd503e9793c21))
+
+
 ## v1.1.0 (2026-12-18)
 
 ### Features
