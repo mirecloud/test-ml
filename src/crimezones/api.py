@@ -1,14 +1,16 @@
 import os
+
 import fastapi
 import pandas as pd
-from pydantic import BaseModel, Field
-from crimezones import model
-from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
 from opentelemetry import trace
+from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
-from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
+from pydantic import BaseModel, Field
+
+from crimezones import model
 
 resource = Resource.create({"service.name": "mon-service"})
 provider = TracerProvider(resource=resource)
@@ -40,5 +42,6 @@ def predict_zone(position: Position):
 
     zone = kmeans.predict(valeur_entree)[0]
     return {"zone": int(zone)}
+
 
 FastAPIInstrumentor.instrument_app(app)
