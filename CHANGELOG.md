@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v1.2.0 (2026-12-20)
+
+### Features
+
+- Add Kubernetes deployment, namespace, and service for crimezones application
+  ([`3d79119`](https://gitlab.mirecloud.com/root/test-ml/-/commit/3d79119ad4d3d4c1bda03ff025a5d3976a8a0ad6))
+
+
 ## v1.1.1 (2026-12-19)
 
 ### Bug Fixes
