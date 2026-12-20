@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: crimezones
+  name: crimezones
+  namespace: crimezones
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: crimezones
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: crimezones
+    spec:
+      containers:
+      - image: docker.io/mirecloud/crimezones:3bbab29a
+        name: crimezones
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          periodSeconds: 5
+        ports:
+        - containerPort: 8000
+          protocol: TCP
+        env:
+        - name: OTEL_SERVICE_NAME
+          value: crimezones
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: http://opentelemetry-stack-daemon-collector.monitoring.svc.cluster.local:4318
+        - name: OTEL_PYTHON_FASTAPI_EXCLUDED_URLS
+          value: /health$
+status: {}
